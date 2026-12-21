@@ -1,0 +1,26 @@
+node_modules/
+.pnpm-store/
+.env
+.env.*
+!.env.example
+.DS_Store
+coverage/
+dist/
+contracts/lib/
+contracts/out/
+contracts/cache/
+contracts/broadcast/
+runtime/
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+*.log
+
+# Local verification output (curated images live in docs/screenshots)
+/reports/
+*.sqlite-journal
+
+# Local development journals and editor settings
+/docs/day-*.md
+/.vscode/
+/.idea/
