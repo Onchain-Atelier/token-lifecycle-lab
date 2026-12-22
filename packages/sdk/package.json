@@ -1,0 +1,21 @@
+{
+  "name": "@onchain-atelier/token-lifecycle-sdk",
+  "version": "0.1.0-dev.1",
+  "private": true,
+  "author": "OnChain Atelier",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "test": "node --disable-warning=ExperimentalWarning --test test/*.test.ts"
+  },
+  "dependencies": {
+    "viem": "^2.58.16"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "typescript": "^7.1.2"
+  },
+  "license": "MIT"
+}
