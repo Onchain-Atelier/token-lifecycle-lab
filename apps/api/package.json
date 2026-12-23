@@ -1,0 +1,21 @@
+{
+  "name": "@onchain-atelier/api",
+  "private": true,
+  "author": "OnChain Atelier",
+  "type": "module",
+  "scripts": {
+    "test": "node --test test/*.test.ts",
+    "start": "node src/main.ts"
+  },
+  "dependencies": {
+    "@onchain-atelier/token-lifecycle-sdk": "workspace:*",
+    "fastify": "^5.6.0",
+    "viem": "^2.58.16"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "prettier": "^3.10.3",
+    "typescript": "^7.1.2"
+  },
+  "license": "MIT"
+}
