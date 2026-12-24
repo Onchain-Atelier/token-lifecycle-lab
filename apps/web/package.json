@@ -1,0 +1,32 @@
+{
+  "name": "@onchain-atelier/web",
+  "private": true,
+  "author": "OnChain Atelier",
+  "type": "module",
+  "scripts": {
+    "build": "vite build",
+    "typecheck": "tsc",
+    "dev": "node dev.ts"
+  },
+  "dependencies": {
+    "@fontsource-variable/inter": "^6.0.1",
+    "@onchain-atelier/token-lifecycle-sdk": "workspace:*",
+    "@tanstack/react-query": "^5.90.0",
+    "lucide-react": "^0.577.0",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "react-router-dom": "^7.9.0",
+    "viem": "^2.58.16"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.1.0",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "playwright": "^1.58.0",
+    "tailwindcss": "^4.1.0",
+    "typescript": "^7.1.2",
+    "vite": "^7.3.0"
+  },
+  "license": "MIT"
+}
