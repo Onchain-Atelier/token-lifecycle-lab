@@ -11,6 +11,8 @@
 [![Foundry v1.11.0](https://img.shields.io/badge/Foundry-v1.11.0-7254bf)](#quick-start)
 [![MIT License](https://img.shields.io/badge/license-MIT-007ec6)](LICENSE)
 
+**Live Demo** · [https://token-lifecycle-lab.pages.dev/](https://token-lifecycle-lab.pages.dev/)
+
 **Requires** Node.js 24–26, pnpm 10.34.10, Foundry and Git. The badges show the current version and tested tool versions.
 
 **Follow an ERC-20 transaction from a browser click to a verified balance.** Mint a test token, try a transfer that policy blocks, then change the policy and inspect the successful transaction. The lab runs a real EVM on your machine and checks its event history against the contract.
