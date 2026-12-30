@@ -1,6 +1,6 @@
 {
   "name": "token-lifecycle-lab",
-  "version": "0.1.0-dev.1",
+  "version": "0.1.0",
   "private": true,
   "author": "OnChain Atelier",
   "description": "A local EVM reference lab for policy-driven token lifecycle management.",

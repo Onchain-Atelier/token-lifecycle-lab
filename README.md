@@ -4,13 +4,13 @@
 
 # Token Lifecycle Lab
 
-[![Development version 0.1.0-dev.1](https://img.shields.io/badge/version-0.1.0--dev.1-007ec6)](package.json)
+[![Version 0.1.0](https://img.shields.io/badge/version-0.1.0-007ec6)](package.json)
 [![Node.js 26.15.1](https://img.shields.io/badge/Node.js-26.15.1-43853d)](.node-version)
 [![pnpm 10.34.10](https://img.shields.io/badge/pnpm-10.34.10-f69220)](package.json)
 [![Foundry v1.11.0](https://img.shields.io/badge/Foundry-v1.11.0-7254bf)](#quick-start)
 [![MIT License](https://img.shields.io/badge/license-MIT-007ec6)](LICENSE)
 
-**Requires** Node.js 24–26, pnpm 10.34.10, Foundry and Git. The badges show the development build and tested tool versions.
+**Requires** Node.js 24–26, pnpm 10.34.10, Foundry and Git. The badges show the current version and tested tool versions.
 
 **Follow an ERC-20 transaction from a browser click to a verified balance.** Mint a test token, try a transfer that policy blocks, then change the policy and inspect the successful transaction. The lab runs a real EVM on your machine and checks its event history against the contract.
 
