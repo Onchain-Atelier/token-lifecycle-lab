@@ -14,7 +14,7 @@
 
 **Follow an ERC-20 transaction from a browser click to a verified balance.** Mint a test token, try a transfer that policy blocks, then change the policy and inspect the successful transaction. The lab runs a real EVM on your machine and checks its event history against the contract.
 
-[Quick start](#quick-start) · [Guided tour](#guided-tour) · [Architecture](#architecture) · [API](#read-api) · [Testing](#testing) · [Troubleshooting](#troubleshooting) · [License](#license)
+[Product and solution](#product-and-solution) · [Quick start](#quick-start) · [Guided tour](#guided-tour) · [Architecture](#architecture) · [API](#read-api) · [Testing](#testing) · [Troubleshooting](#troubleshooting) · [License](#license)
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/overview-dark.png">
@@ -25,6 +25,20 @@
 
 > [!IMPORTANT]
 > Local research software from OnChain Atelier. OADT has no monetary value. The demo uses unlocked, randomly generated Anvil accounts. Keep all services on loopback. Never connect a funded wallet or expose the lab to a network.
+
+## Product and solution
+
+How can an issuer control who receives a token and verify balances after a transfer? The lab connects two OnChain Atelier concepts through a single transfer.
+
+**Product · [Digital Asset Platform](https://onchain-atelier.com/products/digital-asset-platform)**
+
+The platform concept connects issuance, transfer permissions, and redemption. The lab demonstrates how an issuer and a policy manager can share responsibility for a token. In the [guided tour](#guided-tour), the issuer mints tokens for Alice. The policy manager then makes Carol eligible to receive them. That approval changes no balances. Alice still has to initiate the transfer.
+
+**Solution · [Digital Asset Finance](https://onchain-atelier.com/solutions/digital-asset-finance)**
+
+For an asset administrator, the next question is whether the ownership records match the contract. Follow Alice’s transfer from its receipt to the confirmed event history, then compare the balances reconstructed from those events with the balances reported by the contract. The [architecture guide](docs/architecture.md) explains how the indexer handles a change in chain history.
+
+Both concepts are in the research stage. The lab uses a local allowlist to model eligibility. Identity verification, payment settlement, and redemption for real assets are outside its scope.
 
 ## Features
 
