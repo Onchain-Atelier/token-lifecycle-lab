@@ -40,6 +40,7 @@ import { Actions } from './actions';
 import '@fontsource-variable/inter';
 import './style.css';
 
+const browserDemo = import.meta.env.MODE === 'browser';
 const queries = new QueryClient({
   defaultOptions: { queries: { refetchInterval: 3000, retry: false } },
 });
@@ -137,7 +138,8 @@ function App() {
         </nav>
         <div className="foot">
           <div className="flex items-center gap-2">
-            <Box size={17} /> Anvil <span className="ml-auto">31337</span>
+            <Box size={17} /> {browserDemo ? 'Browser EVM' : 'Anvil'}{' '}
+            <span className="ml-auto">31337</span>
           </div>
           <p>Contract · OADT</p>
           {data && <Address value={data.contract} />}
@@ -145,7 +147,9 @@ function App() {
       </aside>
       <div className="workspace">
         <header>
-          <span className="tag">LOCAL LAB · TEST TOKEN</span>
+          <span className="tag">
+            {browserDemo ? 'BROWSER DEMO · TEST TOKEN' : 'LOCAL LAB · TEST TOKEN'}
+          </span>
           <div className="right">
             <div className="network">
               <span className={'dot ' + (ok ? '' : 'amber')}>
@@ -173,6 +177,45 @@ function App() {
           </div>
         </header>
         <main>
+          {browserDemo && (
+            <div className="demo-strip">
+              <div>
+                <strong>Browser EVM</strong> · Test tokens only. Saved in this browser.
+              </div>
+              <div>
+                <a href="/notices.txt" target="_blank" rel="noreferrer">
+                  Licenses
+                </a>{' '}
+                ·{' '}
+                <a
+                  href="https://github.com/Onchain-Atelier/token-lifecycle-lab"
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  Source ↗
+                </a>
+                <button
+                  disabled={busy}
+                  onClick={async () => {
+                    if (
+                      !confirm('Reset this browser demo? All local transactions will be cleared.')
+                    )
+                      return;
+                    setBusy(true);
+                    try {
+                      await (await import('./demo/runtime')).dispatch('/reset');
+                      location.replace('/');
+                    } catch {
+                      alert('Unable to reset. Allow site storage and try again.');
+                      setBusy(false);
+                    }
+                  }}
+                >
+                  Reset demo
+                </button>
+              </div>
+            </div>
+          )}
           <div className="title">
             <div>
               <h1>{page[1]}</h1>
@@ -226,7 +269,8 @@ function App() {
               )}
               <footer>
                 <Activity size={15} /> Live #{data.blockNumber} · Indexed #{s.indexedHead} · Head #
-                {s.chainHead} · Lag {s.lag} <span>2 subsequent blocks</span>
+                {s.chainHead} · Lag {s.lag}{' '}
+                <span>{browserDemo ? 'Local finality' : '2 subsequent blocks'}</span>
               </footer>
             </>
           ) : (

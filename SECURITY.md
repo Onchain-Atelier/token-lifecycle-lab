@@ -1,6 +1,6 @@
 # Security and data handling
 
-Token Lifecycle Lab is a local research application. It has not been audited for custody, real funds, or production use. No public service or supported production release is operated by this repository.
+Token Lifecycle Lab is a local research application. It has not been audited for custody, real funds, or production use. The static browser demo runs on the visitor’s device. Only the output of `pnpm build:demo` is intended for public hosting. The demo seed and transactions are readable and editable by anyone with access to that browser profile. Never use demo accounts for real assets.
 
 ## Trust boundary
 

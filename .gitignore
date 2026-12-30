@@ -15,6 +15,7 @@ runtime/
 *.sqlite-wal
 *.sqlite-shm
 *.log
+.wrangler/
 
 # Local verification output (curated images live in docs/screenshots)
 /reports/
@@ -24,3 +25,4 @@ runtime/
 /docs/day-*.md
 /.vscode/
 /.idea/
+/apps/web/dist-demo/

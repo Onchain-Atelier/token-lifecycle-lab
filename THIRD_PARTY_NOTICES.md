@@ -12,6 +12,9 @@ The [MIT License](LICENSE) applies to the original lab software and documentatio
 | React Router DOM | 7.18.8 | MIT · `apps/web/node_modules/react-router-dom` |
 | TanStack React Query | 5.109.0 | MIT · `apps/web/node_modules/@tanstack/react-query` |
 | viem | 2.58.16 | MIT · `packages/sdk/node_modules/viem` |
+| EthereumJS VM, Block, Tx and Util | 10.2.0 | MPL-2.0 · [upstream source](https://github.com/ethereumjs/ethereumjs-monorepo) |
+| EthereumJS Common | 10.2.0 | MIT · same upstream |
+| idb-keyval | 6.3.0 | Apache-2.0 |
 | Fastify | 5.12.10 | MIT · `apps/api/node_modules/fastify` |
 
 The [lockfile](pnpm-lock.yaml) records exact JavaScript resolutions, including build and test tools. [Contract dependencies](contracts/dependencies.json) record upstream repositories and verified revisions. SQLite is provided by Node.js through `node:sqlite`.

@@ -4,6 +4,7 @@
 
 # Token Lifecycle Lab
 
+[![Open live demo](https://img.shields.io/badge/Live_demo-Open_dashboard-6934c8)](https://token-lifecycle-lab.pages.dev/)
 [![Version 0.1.0](https://img.shields.io/badge/version-0.1.0-007ec6)](package.json)
 [![Node.js 26.15.1](https://img.shields.io/badge/Node.js-26.15.1-43853d)](.node-version)
 [![pnpm 10.34.10](https://img.shields.io/badge/pnpm-10.34.10-f69220)](package.json)
@@ -14,7 +15,7 @@
 
 **Follow an ERC-20 transaction from a browser click to a verified balance.** Mint a test token, try a transfer that policy blocks, then change the policy and inspect the successful transaction. The lab runs a real EVM on your machine and checks its event history against the contract.
 
-[Product and solution](#product-and-solution) · [Quick start](#quick-start) · [Guided tour](#guided-tour) · [Architecture](#architecture) · [API](#read-api) · [Testing](#testing) · [Troubleshooting](#troubleshooting) · [License](#license)
+[Product and solution](#product-and-solution) · [Browser demo](#browser-demo) · [Quick start](#quick-start) · [Guided tour](#guided-tour) · [Architecture](#architecture) · [API](#read-api) · [Testing](#testing) · [Troubleshooting](#troubleshooting) · [License](#license)
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/overview-dark.png">
@@ -24,7 +25,23 @@
 *The seeded dashboard shows 1,000 OADT for Alice and 250 for Bob. Live supply comes from the contract. Confirmed supply comes from replaying indexed events.*
 
 > [!IMPORTANT]
-> Local research software from OnChain Atelier. OADT has no monetary value. The demo uses unlocked, randomly generated Anvil accounts. Keep all services on loopback. Never connect a funded wallet or expose the lab to a network.
+> OADT has no monetary value. Never connect a funded wallet. The local Anvil workflow uses unlocked accounts. Keep Anvil, the development server and the API on loopback.
+
+## Browser demo
+
+[Open the live demo](https://token-lifecycle-lab.pages.dev/) to run the same Solidity bytecode in your browser with EthereumJS. No wallet or installation is required. Try a transfer from Alice to Carol, change Carol’s eligibility as Policy Manager, and repeat the transfer. Open Events & Audit to inspect the resulting transaction.
+
+After installing Node.js and pnpm, run these commands from the repository root.
+
+```sh
+pnpm install --frozen-lockfile
+pnpm build:demo
+pnpm preview:demo
+```
+
+Open the local URL printed by Vite. Each browser profile gets a separate test chain. Reloading replays the transactions saved in IndexedDB. **Reset demo** clears that history and creates new accounts. Reset after 100 submitted operations. Use one tab at a time.
+
+Browser blocks are final immediately. Use the [Anvil workflow](#quick-start) for two-block confirmation, chain reorganizations, the REST API and SQLite. See [static deployment](docs/browser-demo.md) for Cloudflare Pages settings.
 
 ## Product and solution
 
@@ -204,6 +221,7 @@ Run commands from the repository root after installation. **`pnpm verify:all`** 
 | `pnpm test:contracts` | Solidity unit, fuzz, and invariant tests |
 | `pnpm test:api` | Journal unit tests and an isolated API deployment |
 | `pnpm test:integration` | SDK and API against Anvil, including restart, rollback, and error cases |
+| `pnpm test:demo` | Static browser EVM, persistence, isolation and reset in Chrome |
 | `pnpm test:web` | Chrome dashboard flow, themes, and eight viewport widths |
 | `pnpm test:e2e` | Browser suite including denied operations, exact amounts, retries, and chain reconciliation |
 | `pnpm verify` | Web build, formatting, unit and contract tests, generated ABI check, type checks, and integration tests |

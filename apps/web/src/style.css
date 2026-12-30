@@ -1221,3 +1221,19 @@ main {
     font-size: 10px;
   }
 }
+
+.demo-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 18px;
+  background: var(--soft);
+  padding: 10px 14px;
+  margin-bottom: 20px;
+  font-size: 13px;
+  color: var(--muted);
+}
+.demo-strip strong, .demo-strip a, .demo-strip button {color: var(--accent); font-weight: 600;}
+.demo-strip button {margin-left: 16px; padding: 5px 10px; border: 1px solid var(--accent); border-radius: 4px;}
+.demo-strip a:hover, .demo-strip button:hover { text-decoration: underline; }

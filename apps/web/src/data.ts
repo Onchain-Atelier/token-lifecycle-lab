@@ -47,6 +47,10 @@ export type Entry = {
 };
 export type Page<T> = Snapshot & { items: T[]; nextCursor: string | null };
 export async function request<T>(path: string, body?: unknown): Promise<T> {
+  if (import.meta.env.MODE === 'browser') {
+    const { dispatch } = await import('./demo/runtime');
+    return (await dispatch(path, body)) as T;
+  }
   const res = await fetch(
     path,
     body

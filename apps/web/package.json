@@ -9,9 +9,15 @@
     "dev": "node dev.ts"
   },
   "dependencies": {
+    "@ethereumjs/block": "10.2.0",
+    "@ethereumjs/common": "10.2.0",
+    "@ethereumjs/tx": "^10.2.0",
+    "@ethereumjs/util": "^10.2.0",
+    "@ethereumjs/vm": "^10.2.0",
     "@fontsource-variable/inter": "^6.0.1",
     "@onchain-atelier/token-lifecycle-sdk": "workspace:*",
     "@tanstack/react-query": "^5.90.0",
+    "idb-keyval": "^6.3.0",
     "lucide-react": "^0.577.0",
     "react": "^19.2.0",
     "react-dom": "^19.2.0",
