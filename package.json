@@ -1,0 +1,38 @@
+{
+  "name": "token-lifecycle-lab",
+  "version": "0.1.0-dev.1",
+  "private": true,
+  "author": "OnChain Atelier",
+  "description": "A local EVM reference lab for policy-driven token lifecycle management.",
+  "type": "module",
+  "packageManager": "pnpm@10.34.10",
+  "engines": {
+    "node": ">=24 <27"
+  },
+  "scripts": {
+    "check:env": "node scripts/check-env.mjs",
+    "bootstrap": "node scripts/bootstrap.mjs",
+    "build:contracts": "node scripts/forge.mjs build",
+    "format:contracts": "node scripts/forge.mjs fmt --check src test",
+    "test:contracts": "node scripts/forge.mjs test",
+    "test": "pnpm --filter @onchain-atelier/token-lifecycle-sdk test && node --test scripts/*.test.mjs && pnpm --dir apps/api test",
+    "dev:chain": "node scripts/chain.mjs",
+    "deploy:seed": "node scripts/deploy.mjs",
+    "build:web": "pnpm --dir apps/web build",
+    "test:web": "node --test apps/web/browser.test.mjs",
+    "test:e2e": "node --test --test-concurrency=1 apps/web/day05.test.mjs apps/web/browser.test.mjs",
+    "verify:all": "pnpm verify && pnpm test:e2e",
+    "check:docs": "node scripts/check-docs.mjs",
+    "verify": "pnpm check:docs && pnpm build:web && pnpm format:api && pnpm format:contracts && pnpm test && pnpm test:contracts && node packages/sdk/generate.mjs --check && pnpm typecheck && pnpm test:integration",
+    "reset:demo": "node scripts/reset.mjs",
+    "generate:abi": "pnpm build:contracts && node packages/sdk/generate.mjs",
+    "typecheck": "pnpm --dir packages/sdk exec tsc && pnpm --dir apps/api exec tsc && pnpm --dir apps/web typecheck",
+    "test:integration": "node --test --test-concurrency=1 packages/sdk/integration/*.test.mjs apps/api/test/anvil.mjs",
+    "dev:api": "node apps/api/src/main.ts",
+    "demo": "node scripts/demo.mjs",
+    "dev": "node apps/web/dev.ts",
+    "format:api": "pnpm --dir apps/api exec prettier --single-quote --print-width 100 --check src test",
+    "test:api": "node --test apps/api/test/anvil.mjs apps/api/test/*.test.ts"
+  },
+  "license": "MIT"
+}
